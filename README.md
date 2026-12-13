@@ -91,6 +91,48 @@ It combines depth-first exploration with repeated iterations to find a shallow s
 
 The implementation records the best known depth of each state within each iteration and accumulates performance metrics across iterations.
 
+### Heuristic Functions
+
+Greedy Best-First Search and A* are each run with two heuristics.
+
+Heuristic	Formula	Admissible	Consistent
+Manhattan	|dx| + |dy| + |dz|	Yes	Yes
+Euclidean	√(dx² + dy² + dz²)	Yes	Yes
+
+Both never overestimate the remaining cost because every movement costs at least 1. Manhattan is never smaller than Euclidean, so it is the more informed heuristic.
+### 5.Greedy Best-First Search
+
+Greedy Best-First Search expands the state that appears closest to the goal according to the heuristic.
+
+It is fast but does not guarantee the minimum-cost solution because it ignores the cost already paid.
+
+### 6. A* Search
+
+A* expands the state with the lowest value of g(n) + h(n).
+
+With a consistent heuristic, it guarantees an optimal minimum-cost solution.
+
+Local Search
+
+The three local search algorithms share the same solution model:
+
+Solution: a loop-free path from the start to the goal.
+Quality: total path cost (lower is better).
+Neighbor: the same path with one segment replaced by a new random segment.
+
+The shared operations are implemented in algorithms/path_operators.py.
+
+### 7. Hill Climbing
+
+Hill Climbing samples 200 neighbors and moves to the cheapest one. It stops when no neighbor improves the solution, so it can get stuck in a local minimum.
+
+### 8. Simulated Annealing
+
+Simulated Annealing sometimes accepts a worse path to escape local minima. It uses geometric cooling with an initial temperature of 10, a cooling rate of 0.9995, and a minimum temperature of 0.05.
+
+### 9. Genetic Algorithm
+
+The Genetic Algorithm evolves a population of paths using tournament selection, crossover at a shared cell, mutation, and elitism. It uses a population of 60, 150 generations, and a mutation rate of 0.9.
 ## Performance Metrics
 
 The project records the following metrics for each algorithm:
@@ -105,7 +147,10 @@ The project records the following metrics for each algorithm:
 | Maximum Frontier | Largest frontier size |
 | Runtime | Execution time in seconds |
 
+For the local search algorithms, generated nodes are the candidate solutions evaluated, and expanded nodes are the iterations or generations.
+
 Experimental results are saved in `experiments/results.csv`.
+the comparison of all algorithms is saved in experiments/all_results.csv.
 
 ## Project Structure
 
@@ -118,7 +163,12 @@ CosmicDiscovery/
 |   |-- dfs.py
 |   |-- ucs.py
 |   |-- ids.py
-|
+|   |-- heuristics.py
+|   |-- greedy.py
+|   |-- path_operators.py
+|   |-- hill_climbing.py
+|   |-- simulated_annealing.py
+|   |-- genetic_algorithm.py
 |-- analysis/
 |   |-- __init__.py
 |   |-- performance_analysis.py
@@ -140,6 +190,12 @@ CosmicDiscovery/
 |   |-- collect_metrics.py
 |   |-- run_visualizations.py
 |   |-- results.csv
+|   |-- run_phase2.py
+|   |-- tune_parameters.py
+|   |-- results.csv
+|   |-- all_results.csv
+|   |-- local_search_runs.csv
+|   |-- parameter_study.csv
 |
 |-- tests/
 |   |-- __init__.py
@@ -148,16 +204,28 @@ CosmicDiscovery/
 |   |-- test_dfs.py
 |   |-- test_ucs.py
 |   |-- test_ids.py
+|   |-- test_greedy.py
+|   |-- test_astar.py
+|   |-- test_hill_climbing.py
+|   |-- test_simulated_annealing.py
+|   |-- test_genetic_algorithm.py
 |
 |-- visualizations/
 |   |-- bfs_visualization.png
 |   |-- dfs_visualization.png
 |   |-- ucs_visualization.png
 |   |-- ids_visualization.png
+|   |-- test_greedy.py
+|   |-- test_astar.py
+|   |-- test_hill_climbing.py
+|   |-- test_simulated_annealing.py
+|   |-- test_genetic_algorithm.py
 |
 |-- report/
 |   |-- phase1_report.md
 |   |-- contribution_statement.md
+|   |-- phase2_report.md
+|   |-- contribution_statement_phase2.md
 |
 |-- README.md
 |-- requirements.txt
@@ -189,6 +257,8 @@ The generated plots include:
 - Expanded nodes comparison.
 - Maximum frontier comparison.
 - Path cost and path length comparison.
+-Convergence plots for Hill Climbing, Simulated Annealing, and the Genetic Algorithm.
+-Summary charts of solution cost, runtime, and peak memory for all algorithms.
 
 The graphs are saved in `analysis/plots/`.
 

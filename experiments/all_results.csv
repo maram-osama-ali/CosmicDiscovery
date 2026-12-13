@@ -1,0 +1,12 @@
+algorithm,path_cost,path_length,generated,expanded,max_frontier,peak_memory_kb,runtime_s
+BFS,50,38,1714,1706,96,378.0,0.01381
+DFS,572,428,1632,944,879,376.7,0.00932
+UCS,43,40,1724,1723,118,321.4,0.02081
+IDS,59,38,165635,150985,66,17250.5,1.15948
+Greedy (Manhattan),60,42,129,44,85,27.1,0.00027
+Greedy (Euclidean),68,38,103,38,65,24.2,0.00027
+A* (Manhattan),43,40,1439,776,553,226.6,0.00615
+A* (Euclidean),43,40,1716,1635,258,333.5,0.01112
+Hill Climbing,47,42.2,1041,4.2,201,492.5,0.11443
+Simulated Annealing,43.2,40.2,10595,10594,3,112.0,1.24663
+Genetic Algorithm,44.8,41.8,8760,150,120,367.3,2.1596
