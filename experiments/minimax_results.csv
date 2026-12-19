@@ -1,0 +1,9 @@
+algorithm,depth,outcome,plies,agent_cost,generated_nodes,expanded_nodes,pruned_branches,max_frontier,runtime_s
+Minimax,2,agent_reached_goal,79,55,1817,410,0,2,0.0042
+Alpha-Beta,2,agent_reached_goal,79,55,1181,410,636,2,0.0036
+Minimax,3,agent_reached_goal,79,55,7461,1761,0,3,0.0246
+Alpha-Beta,3,agent_reached_goal,79,55,3391,1159,1514,3,0.0133
+Minimax,4,draw_move_limit,120,69,54907,12652,0,4,0.1693
+Alpha-Beta,4,draw_move_limit,120,69,13562,5450,10404,4,0.0526
+Minimax,5,agent_reached_goal,79,58,134487,30699,0,5,0.4251
+Alpha-Beta,5,agent_reached_goal,79,58,21125,7986,13036,5,0.0918
